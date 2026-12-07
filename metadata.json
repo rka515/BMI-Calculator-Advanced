@@ -1,0 +1,6 @@
+{
+  "name": "Vitaly",
+  "description": "AI-powered BMI calculator, 3D exercise studio, personalized diet planner, and wellness tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

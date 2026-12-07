@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personal biometric profile, wellness preferences, and BMI/fitness goals for a Vitaly user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User email address (optional PII)." },
+        "age": { "type": "integer", "description": "User age in years (5..120)." },
+        "gender": {
+          "type": "string",
+          "enum": ["female", "male", "non_binary", "prefer_not_to_say"],
+          "description": "Optional gender selection."
+        },
+        "heightCm": { "type": "number", "description": "Height in centimeters." },
+        "currentWeightKg": { "type": "number", "description": "Current weight in kilograms." },
+        "startingWeightKg": { "type": "number", "description": "Starting weight in kilograms." },
+        "goalWeightKg": { "type": "number", "description": "Target goal weight in kilograms." },
+        "unitSystem": {
+          "type": "string",
+          "enum": ["metric", "imperial"],
+          "description": "Preferred display unit system."
+        },
+        "activityLevel": {
+          "type": "string",
+          "enum": ["sedentary", "light", "moderate", "active", "athlete"],
+          "description": "Weekly physical activity level."
+        },
+        "fitnessGoal": {
+          "type": "string",
+          "enum": ["weight_loss", "weight_gain", "maintenance"],
+          "description": "Primary wellness goal."
+        },
+        "trainerAvatar": {
+          "type": "string",
+          "enum": ["male", "female"],
+          "description": "Selected 3D Exercise Studio trainer avatar."
+        },
+        "dietPreferences": { "type": "string", "description": "Dietary preferences or cuisine notes." },
+        "allergies": { "type": "string", "description": "Food allergies and restrictions." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "age",
+        "gender",
+        "heightCm",
+        "currentWeightKg",
+        "startingWeightKg",
+        "goalWeightKg",
+        "unitSystem",
+        "activityLevel",
+        "fitnessGoal",
+        "trainerAvatar",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WeightLog": {
+      "title": "WeightLog",
+      "description": "Timestamped weight and BMI calculation history entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "weightKg": { "type": "number", "description": "Measured weight in kg." },
+        "heightCm": { "type": "number", "description": "Measured height in cm." },
+        "bmi": { "type": "number", "description": "Computed BMI value." },
+        "category": {
+          "type": "string",
+          "enum": ["underweight", "healthy", "overweight", "obesity", "youth_screening"],
+          "description": "BMI classification category."
+        },
+        "note": { "type": "string", "description": "Optional note for the entry." },
+        "recordedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when logged." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "weightKg", "heightCm", "bmi", "category", "recordedAt", "createdAt", "updatedAt"]
+    },
+    "DailyWellness": {
+      "title": "DailyWellness",
+      "description": "Daily hydration, activity minutes, workout completion, and healthy habits.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "dateKey": { "type": "string", "description": "ISO date key YYYY-MM-DD." },
+        "waterGlasses": { "type": "integer", "description": "Number of water glasses consumed." },
+        "waterGoalGlasses": { "type": "integer", "description": "Daily water target in glasses." },
+        "activeMinutes": { "type": "integer", "description": "Active exercise minutes logged." },
+        "workoutCompleted": { "type": "boolean", "description": "Whether today's workout was completed." },
+        "completedHabitIds": { "type": "array", "description": "IDs of completed healthy habits." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "dateKey", "waterGlasses", "waterGoalGlasses", "activeMinutes", "workoutCompleted", "completedHabitIds", "createdAt", "updatedAt"]
+    },
+    "MealPlan": {
+      "title": "MealPlan",
+      "description": "Saved AI-generated 7-day personalized meal plan and grocery list.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "title": { "type": "string", "description": "Meal plan title." },
+        "goalType": {
+          "type": "string",
+          "enum": ["weight_gain", "weight_loss", "maintenance"],
+          "description": "Nutrition goal."
+        },
+        "cuisineStyle": { "type": "string", "description": "Pakistani and/or international cuisine preference." },
+        "budgetTier": {
+          "type": "string",
+          "enum": ["budget", "moderate", "flexible"],
+          "description": "Budget preference."
+        },
+        "targetCalories": { "type": "integer", "description": "Daily calorie target." },
+        "summary": { "type": "string", "description": "Guidance summary and safety notes." },
+        "days": { "type": "array", "description": "List of up to 7 structured day meal objects." },
+        "groceryItems": { "type": "array", "description": "Structured shopping list items." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "title", "goalType", "cuisineStyle", "budgetTier", "targetCalories", "summary", "days", "groceryItems", "createdAt", "updatedAt"]
+    },
+    "CoachMessage": {
+      "title": "CoachMessage",
+      "description": "Persisted conversational message with the AI Health Coach.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "sender": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "description": "Message author role."
+        },
+        "text": { "type": "string", "description": "Message content." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "sender", "text", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document owned by userId."
+    },
+    "/users/{userId}/weight_logs/{logId}": {
+      "schema": { "$ref": "#/entities/WeightLog" },
+      "description": "User BMI and weight tracking history."
+    },
+    "/users/{userId}/daily_wellness/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyWellness" },
+      "description": "User daily hydration, activity, and habits."
+    },
+    "/users/{userId}/meal_plans/{planId}": {
+      "schema": { "$ref": "#/entities/MealPlan" },
+      "description": "Saved 7-day personalized meal plans and grocery lists."
+    },
+    "/users/{userId}/coach_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/CoachMessage" },
+      "description": "AI Personal Health Coach conversation history."
+    }
+  }
+}
